@@ -1,0 +1,5 @@
+# Week 1 core: standard library only. Expeditions and plots:
+numpy>=1.24
+matplotlib>=3.7
+jupyterlab>=4.0
+# Week 3+ will add torch; install it when we get there.

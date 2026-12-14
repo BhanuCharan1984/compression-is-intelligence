@@ -224,3 +224,11 @@ __marimo__/
 .DS_Store
 .ipynb_checkpoints/
 __pycache__/
+
+# --- Compression Is Intelligence ---
+# Downloaded / personal data (Shakespeare, Shannon-game logs, your own texts)
+data/
+# Mentor answer keys, generators and reference solutions: never commit
+mentor_only/
+CLAUDE.md
+LEARNINGS.md

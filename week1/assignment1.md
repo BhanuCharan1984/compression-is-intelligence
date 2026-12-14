@@ -1,29 +1,37 @@
-# Assignment 1 — Information is surprise
+# Submitting Week 1
 
-**Due:** Sunday night, end of Week 1 · **Weight:** 15% of the project
+**Due:** Sunday 20 December 2026, 11:59 PM. Need more time? Just message me, no problem.
 
-## Tasks
+There are no marks and no exam here. Each week is simply **✅ done** or **⏳ not yet**, and you get a short personal comment from me on your work.
 
-1. **Entropy** (Parts 1–2 of `starter.ipynb`): implement `surprise`, `char_probs` and `entropy`. All tests must pass.
-2. **Baselines** (Part 3): run the gzip / bzip2 / xz table. Add at least one text of your own: Hindi or Marathi in `data/indic.txt`, or anything else interesting (song lyrics you wrote, a chat export, DNA, a log file).
-3. **Shannon game** (Part 4): play with at least one friend on 60+ characters. Record their average guesses and estimated bits/char.
-4. **Huffman** (Part 5): implement `huffman_codes`, `encode` and `decode`. The round trip must be bit-exact and all tests must pass.
-5. **Write-up** (Part 6): the comparison table plus answers to the four questions, in your repo's README.
+## Week 1 counts as done when
 
-## Submit
+- [ ] `week1/starter.ipynb` runs top to bottom with the tests passing (Parts 1, 2, 4 and 5)
+- [ ] `week1/LAB_NOTE.md` is filled in. A few honest lines per question is enough.
+- [ ] You made a real attempt at one expedition, in `week1/expeditions/<E?>/my_work/` with a short `FINDINGS.md`. It doesn't have to be finished. "Here's what I tried and where I got stuck" totally counts.
 
-Push to your own GitHub repo:
-- `week1/starter.ipynb`, run top to bottom **with outputs saved**
-- `README.md` with the table and your answers
+Part 6 and the Shannon game are bonus, for if you're curious.
 
-Then post your repo link in the group channel.
+## How to submit
 
-## How it's judged
+1. Push your work to your private repo (see [`SETUP.md`](../SETUP.md)).
+2. Copy the commit hash:
+   ```bash
+   git rev-parse HEAD
+   ```
+3. Fill in the form pinned in the group: your repo link and that hash.
 
-| Criterion | Weight |
-| --- | --- |
-| All tests pass; Huffman round trip is bit-exact | 50% |
-| Comparison table includes your own extra text | 20% |
-| Written answers show you understand *why* (not just *what*) | 30% |
+You can keep pushing after you submit. I'll look at the commit you sent.
 
-Bonus (no marks, just glory): whoever finds the text with the lowest gzip bpc that is still meaningful (not just `aaaa…`) gets a shout-out in the Week 2 session.
+## What you get back
+
+- A short comment on your notebook, lab note and expedition: what was good and what to dig into next.
+- Shout-outs on Monday for the golf leaderboard, E1 first blood, the lowest meaningful gzip text, and the most interesting expedition finding.
+
+## Certificate
+
+Complete at least 3 of the 4 weeks plus the final llzip project.
+
+## One rule
+
+Use ChatGPT/Claude as much as you like to learn, but don't copy someone else's work, and make sure you understand whatever you submit. In expeditions, back your claims with your own measurements; that's the whole fun of them.
