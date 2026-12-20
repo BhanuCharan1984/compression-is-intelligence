@@ -15,3 +15,18 @@
 | **`m11`** | 32,768 | **English prose** (Shakespeare) | 1. **Baseline English entropy & compression:** Order-0 entropy **4.802 bpc**, `bzip2` compresses to **2.867 bpc**.<br>2. **Histogram & coincidence:** Classic English letter/space distribution (`unique = 61`) and flat IC at **~0.056** . | **Visual High**<br>*Change mind if:* I don't know english. |
 | **`m12`** | 32,768 | **Python source code** (UTF-8/ASCII, Python stdlib `difflib` module) | 1. **Syntax-driven compression:** Lower order-0 entropy (**4.474 bpc**) and stronger compression (`bzip2` = 2.354 bpc) than English prose.<br>2. **High coincidence baseline:** IC sits around **~0.11** due to repeated indentation spaces and Python keywords. | **Visibly High**<br>*Change mind if:* Okay bro |
 | **`m13`** | 32,768 | **Tabular CSV  log** (`t_ms,current_A,...` in ASCII) | 1. **Extreme structured compression:** `xz` compresses **3.194 bpc** down to **0.706 bpc** .<br>2. **Row-aligned coincidence spikes:** Strong periodic spikes across shifts where fixed-width columns, commas, and newlines align . | **sTABLE High**<br>*Change mind if:* Hi |
+
+## Level 2: Decoded Secrets & Recovery Method
+
+### 1. `m04` — Nested Base64 + `xz` Archive (Passphrase Recovery)
+* **Measurements that pointed to the method:** Order-0 entropy was **5.999 bpc** (log_2 64 = 6.0) with 64 printable Base64 characters . Base64-decoding the first bytes exposed `\xfd7zXZ\x00`, the magic header for `xz` compression.
+* **Recovered artifact:** Decompressing via `lzma.decompress(base64.b64decode(...))` yielded 60,139 characters of Shakespeare's *The Winter's Tale*, with a hidden note injected at **line 75**:
+  > `*** You peeled every layer. Post the phrase HUFFMAN-1952 in the group to claim your Week 1 shout-out. Tell no one how you got here. ***`
+
+### 2. `m08` — 2D Grayscale Image (`300 × 108`)
+* **Measurements that pointed to the method:** File size (`32,400` bytes) combined with sharp coincidence-rate peaks at **s = 300** and **s = 600** indicated 2D vertical pixel correlation with row width `300` (32,400 / 300 = 108).
+* **Recovered artifact :** Reshaping the `uint8` array to `(108, 300)` and plotting with `plt.imshow(..., cmap="gray")` revealed the hidden banner text **`INFORMATION IS SURPRISE`** over a noisy horizontal brightness gradient.
+
+### 3. `m10` — Repeating-Key XOR Cipher
+* **Measurements that pointed to the method:** Order-0 entropy rose to **5.543 bpc** with byte values shifted into ASCII `32–80`, while the coincidence plot showed periodic spikes up to **0.060** (matching English IC) every **7 bytes** (and multiples `14, 21, 28`).
+* **Recovered artifact:** Splitting `m10` into periodic slices and brute-forcing each single-byte XOR key (`0–255`) for English letter frequency recovered the repeating key **`SHANNON`** and decrypted Shakespeare's *Henry VI* (`QUEEN MARGARET: Nay, stay; le...`).
