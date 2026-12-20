@@ -33,8 +33,7 @@ That the Huffman coding was invented by a student trying to do his term paper, a
 ## 4. Expedition
 
 Which expedition, and a link to `expeditions/<E?>/my_work/FINDINGS.md`.
-E1
-Link:
+E1, Link: https://github.com/BhanuCharan1984/compression-is-intelligence/blob/main/week1/expeditions/E1_mystery_files/my_work/FINDINGS.md
 
 ## 5. Bonus (optional)
 
