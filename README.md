@@ -37,15 +37,15 @@ Your numbers may differ by about ±0.01 depending on your Python/zlib version. T
 | Week | Theme | Core: you build | Expeditions: you explore |
 | --- | --- | --- | --- |
 | 1 | Information is surprise | Entropy, cross-entropy and KL, compressor baselines, a Huffman coder | Mystery Files · Kolmogorov Golf · Black-box Archaeology · The Entropy of English |
-| 2 | From probabilities to bits | Arithmetic coder + adaptive context models → **zip v1** (midterm checkpoint) | *released Monday* |
-| 3 | Learning to predict | Char-level MLP and tiny Transformer plugged into your coder | *released Monday* |
+| 2 | From probabilities to bits | Arithmetic coder + adaptive context models → **zip v1** (midterm checkpoint) | Messages in Bottles · the zip v1 race on a hidden file |
+| 3 | Learning to predict | Char-level MLP and tiny Transformer plugged into your coder | *released next* |
 | 4 | llzip | Your neural compressor on the leaderboard + one extension | Demo day |
 
 Week 4 extensions: an online compressor that learns while it compresses; which language is most predictable (English vs Hindi vs Marathi vs code); gzip as a text classifier; compressing with pretrained GPT-2; an AI-text detector based on surprise; or compressing images and audio.
 
 ## How this course runs
 
-- **Self-paced, async-first.** Everything lives in this repo. A new week drops every **Monday**, due **Sunday 23:59 IST**. About 8–10 hours a week.
+- **Self-paced, async-first.** Everything lives in this repo. Each week's dates are at the top of its README; watch the group for changes. About 8–10 hours a week.
 - **No weekly lectures.** Only two live calls in the whole month: a midterm leaderboard reveal and code teardown, and demo day.
 - **Instant feedback.** Every notebook has built-in tests, so you know you're right without waiting for anyone.
 - **Leaderboards.** Kolmogorov Golf from Week 1; compressor bpc on a hidden test file from Week 2. A compressor only counts if its round trip is bit-exact.
@@ -70,7 +70,16 @@ week1/
   assignment1.md         # what counts as done + how to submit
   resources.md           # what to watch and read
   expeditions/           # open-ended: E1 Mystery Files, E2 Golf, E3 Black-box, E4 Entropy of English, E5 yours
-week2/ … week4/          # released weekly
+week2/
+  README.md              # the brief, plus the zip v1 race and its rules
+  starter.ipynb          # arithmetic coder, adaptive models, blending
+  coder_lab.py           # pictures and a debugger for your own coder
+  DEBUGGING.md           # find your symptom, see where to look
+  bottles/               # six compressed messages to open
+  zipv1_template.py      # copy to my_work/zipv1.py
+  benchmark.py           # checks the round trip and prints your bpc
+  assignment2.md · resources.md · LAB_NOTE_TEMPLATE.md
+week3/, week4/           # released weekly
 ```
 
 ## Prerequisites
